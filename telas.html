@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Design Gráfico | Interativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Space Grotesk', sans-serif; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .glitch-text {
+            position: relative;
+            color: black;
+            font-weight: bold;
+        }
+        .glitch-active {
+            text-shadow: 2px 0 red, -2px 0 blue;
+            animation: glitch 0.3s infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 flex flex-col min-h-screen">
+
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <span class="text-2xl font-bold tracking-tight brand-font text-stone-900">Maria de Fátima</span>
+                </div>
+                <div class="hidden sm:flex items-center space-x-8">
+                    <button onclick="navigateTo('home')" class="nav-btn text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Portfólio</button>
+                    <button onclick="navigateTo('about')" class="nav-btn text-stone-600 hover:text-stone-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Sobre Mim</button>
+                    <button onclick="scrollToContact()" class="bg-stone-900 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-stone-700 transition-colors">Contato</button>
+                </div>
+                <div class="flex items-center sm:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-stone-600 hover:text-stone-900 focus:outline-none p-2">
+                        <span class="text-2xl">☰</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden sm:hidden bg-white border-t border-stone-200">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 text-base font-medium text-stone-600 hover:bg-stone-50">Portfólio</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 text-base font-medium text-stone-600 hover:bg-stone-50">Sobre Mim</button>
+        </div>
+    </nav>
+
+    <main id="app-container" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+    </main>
+
+    <footer class="bg-white border-t border-stone-200 mt-auto">
+        <div class="max-w-7xl mx-auto py-8 px-4 text-center">
+            <p class="text-stone-500 text-sm">&copy; 2024 Maria de Fátima. Todos os direitos reservados.</p>
+            <p class="text-stone-400 text-xs mt-2">Desenvolvido como Portfólio Acadêmico.</p>
+        </div>
+    </footer>
+
+    <script>
+        const portfolioData = {
+            profile: {
+                name: "Maria de Fátima",
+                role: "Designer Gráfico",
+                slogan: "Estratégia Visual | Branding | Identidade",
+                bio: "Sou estudante de Sistemas de Informação, cursando a disciplina de Design Gráfico, focado em traduzir conceitos complexos em soluções visuais claras e impactantes. Este portfólio é a coletânea dos projetos desenvolvidos ao longo do semestre na disciplina de Design Gráfico, demonstrando minha evolução em áreas cruciais como hierarquia visual, tipografia, composição e construção de marca. Meu processo criativo é fundamentado na análise do briefing e na justificativa técnica de cada escolha, garantindo que o design não seja apenas estético, mas também estratégico e funcional.",
+                skills: [85, 90, 75, 80, 70],
+                skillLabels: ["Branding", "Composição", "Tipografia", "Conceito", "Ferramentas"],
+                contact: { 
+                    email: "barbosamariaf27@gmail.com", 
+                    linkedin: "www.linkedin.com/in/maria-de-fátima-barbosa-089576239" 
+                }
+            },
+            projects: [
+                {
+                    id: "p1",
+                    title: "Infografia & Pós-Modernismo",
+                    subtitle: "A Quebra de Regras dos Anos 90 (AD1)",
+                    category: "Infografia & História",
+                    tools: "Photoshop, Illustrator",
+                    desc: "Mapeamento das tendências do Design Gráfico na década de 1990, focando na reação ao Minimalismo e na estética Grunge/Lo-Fi.",
+                    fullText: `O design reflete propositalmente a <strong>estética da época</strong>, marcada pela reação ao Minimalismo e ao International Style. A peça se inspira em elementos visuais icônicos do período: a <strong>tipografia destruída</strong> (citando a máxima "Não confunda legibilidade com comunicação"), o <strong>visual Lo-Fi & Pixels</strong> e a estética rudimentar da Web 1.0.`,
+                    theme: "border-l-4 border-purple-600",
+                    imageURL: "imgs/infografico.png", 
+                    vizType: "chaos-slider" 
+                },
+                {
+                    id: "p2",
+                    title: "Branding: Cafés Especiais",
+                    subtitle: "Identidade Visual Atrum Studio (AD2)",
+                    category: "Branding & Moodboard",
+                    tools: "Canva, Pinterest",
+                    desc: "Criação de identidade para marca de luxo, incluindo definição de negócio, público-alvo e painel semântico.",
+                    fullText: `A marca, <strong>Atrum Studio</strong>, foi posicionada para um <strong>público de alto padrão</strong>. O Painel Semântico utiliza tons escuros e neutros (pedra/concreto e preto fosco) combinados com o marrom do grão. Essa combinação reforça o perfil: <strong>Minimalista, Sofisticado e Misterioso</strong>.`,
+                    theme: "border-l-4 border-stone-800",
+                    imageURL: "https://photos.google.com/photo/AF1QipNyjQ6C-gq-acEmLr-XqV9b5ENexTbdR_lZSa1j", 
+                    vizType: "brand-chart" 
+                },
+                {
+                    id: "p3",
+                    title: "Pôster: Regra dos Terços",
+                    subtitle: "Teoria da Composição Aplicada (AD3)",
+                    category: "Composição & Diagramação",
+                    tools: "InDesign",
+                    desc: "Pôster informativo demonstrando a aplicação prática da Regra dos Terços através da própria diagramação da peça.",
+                    fullText: `O design serve como um exemplo didático. O Título e o Subtítulo foram posicionados intencionalmente na <strong>linha superior de terços</strong>. O bloco de texto e a imagem de exemplo garantem uma <strong>distribuição assimétrica</strong>, criando dinamismo visual e equilíbrio.`,
+                    theme: "border-l-4 border-blue-500",
+                    imageURL: "https://photos.google.com/photo/AF1QipNC6j3F4nNLiaNPrpZZNvp5e_Wa7g7QjBOCAfGi", 
+                    vizType: "thirds-canvas" 
+                },
+                {
+                    id: "p4",
+                    title: "Flyer: Cultura Maker",
+                    subtitle: "Design Promocional IFMaker (AD4)",
+                    category: "Publicidade & DIY",
+                    tools: "Illustrator",
+                    desc: "Flyer A5 para divulgar o laboratório IFMaker, utilizando conceitos de DIY, contraste e hierarquia visual.",
+                    fullText: `A arte evoca a prototipagem e a colaboração. A imagem central de uma placa-mãe simboliza <strong>Criação e Inovação</strong>. O uso de cores vibrantes (verde/laranja) cria contraste com o fundo técnico, enquanto a disposição circular das mãos gera movimento e foco.`,
+                    theme: "border-l-4 border-green-500",
+                    imageURL: "https://photos.google.com/photo/AF1QipNC6j3F4nNLiaNPrpZZNvp5e_Wa7g7QjBOCAfGi", 
+                    vizType: "impact-chart" 
+                }
+            ]
+        };
+
+        function init() {
+            navigateTo('home');
+        }
+
+        function navigateTo(viewId) {
+            currentState.view = viewId;
+            const container = document.getElementById('app-container');
+            
+            if (currentState.activeChart) {
+                currentState.activeChart.destroy();
+                currentState.activeChart = null;
+            }
+
+            if (viewId === 'home') {
+                renderHome(container);
+            } else if (viewId === 'about') {
+                renderAbout(container);
+            } else {
+                const project = portfolioData.projects.find(p => p.id === viewId);
+                if (project) renderProject(container, project);
+            }
+            
+            window.scrollTo(0, 0);
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.getAttribute('onclick').includes(viewId)) {
+                    btn.classList.add('text-stone-900', 'bg-stone-100');
+                    btn.classList.remove('text-stone-600');
+                } else {
+                    btn.classList.remove('text-stone-900', 'bg-stone-100');
+                    btn.classList.add('text-stone-600');
+                }
+            });
+        }
+
+
+        function renderHome(container) {
+            let html = `
+                <div class="text-center py-12 mb-12 bg-white rounded-2xl shadow-sm border border-stone-100">
+                    <h1 class="text-4xl sm:text-5xl font-bold text-stone-900 mb-4">${portfolioData.profile.name}</h1>
+                    <p class="text-xl text-stone-500 font-light brand-font">${portfolioData.profile.slogan}</p>
+                    <div class="mt-8 flex justify-center gap-4">
+                        <button onclick="navigateTo('about')" class="px-6 py-2 border border-stone-300 rounded-full hover:bg-stone-50 transition">Ver Perfil</button>
+                        <button onclick="scrollToContact()" class="px-6 py-2 bg-stone-900 text-white rounded-full hover:bg-stone-800 transition">Contato</button>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-stone-800 mb-6 border-l-4 border-stone-900 pl-4">Projetos em Destaque</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            `;
+
+            portfolioData.projects.forEach(p => {
+                html += `
+                    <div onclick="navigateTo('${p.id}')" class="group bg-white rounded-xl shadow-sm hover:shadow-md transition-all cursor-pointer overflow-hidden border border-stone-200 flex flex-col h-full">
+                        <!-- Imagem do Projeto (URL inserida pelo usuário) -->
+                        <div class="h-48 overflow-hidden">
+                            <img src="${p.imageURL}" 
+                                 alt="Preview do projeto ${p.title}" 
+                                 class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x450/f5f5f4/666666?text=Imagem+Nao+Encontrada';"
+                            >
+                        </div>
+
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-1 bg-stone-100 text-stone-600 text-xs uppercase tracking-wider font-semibold rounded">${p.category.split('&')[0]}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-stone-900 mb-2 group-hover:text-blue-600 transition-colors">${p.title}</h3>
+                            <p class="text-stone-500 text-sm line-clamp-3 mb-4 flex-grow">${p.desc}</p>
+                            <div class="text-blue-600 text-sm font-medium mt-auto group-hover:translate-x-1 transition-transform inline-flex items-center">
+                                Explorar Detalhes &rarr;
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div></div>
+            
+            <div id="contact-section" class="mt-16 bg-stone-900 text-stone-300 rounded-2xl p-8 text-center">
+                <h2 class="text-2xl text-white font-bold mb-4">Vamos Trabalhar Juntos?</h2>
+                <p class="mb-6">Estou disponível para projetos e colaborações.</p>
+                <div class="flex justify-center gap-6">
+                    <a href="mailto:${portfolioData.profile.contact.email}" class="hover:text-white transition decoration-underline">Email</a>
+                    <span class="text-stone-600">|</span>
+                    <a href="https://${portfolioData.profile.contact.linkedin}" target="_blank" class="hover:text-white transition">LinkedIn</a>
+                </div>
+            </div>`;
+
+            container.innerHTML = html;
+        }
+
+        function renderAbout(container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <div class="lg:col-span-2">
+                        <h2 class="text-3xl font-bold text-stone-900 mb-6">Processo e Paixão</h2>
+                        <div class="prose prose-stone max-w-none text-stone-600 leading-relaxed space-y-4">
+                            <p class="text-lg text-stone-800 font-medium whitespace-pre-line">${portfolioData.profile.bio}</p>
+                            
+                            <h3 class="text-xl font-bold text-stone-900 mt-8 mb-4">Habilidades Chave</h3>
+                            <div class="flex flex-wrap gap-2">
+                                ${portfolioData.profile.skillLabels.map(s => `<span class="px-3 py-1 bg-white border border-stone-300 rounded-full text-sm text-stone-700">${s}</span>`).join('')}
+                                <span class="px-3 py-1 bg-white border border-stone-300 rounded-full text-sm text-stone-700">Sistemas de Informação</span>
+                                <span class="px-3 py-1 bg-white border border-stone-300 rounded-full text-sm text-stone-700">Análise de Briefing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                        <h3 class="text-sm font-bold text-stone-400 uppercase tracking-widest mb-6 text-center">Radar de Competências</h3>
+                        <div class="chart-container">
+                            <canvas id="skillsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            currentState.activeChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: portfolioData.profile.skillLabels,
+                    datasets: [{
+                        label: 'Nível de Proficiência',
+                        data: portfolioData.profile.skills,
+                        backgroundColor: 'rgba(68, 64, 60, 0.2)',
+                        borderColor: 'rgba(68, 64, 60, 1)',
+                        pointBackgroundColor: 'rgba(68, 64, 60, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(68, 64, 60, 1)'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0,0,0,0.1)' },
+                            grid: { color: 'rgba(0,0,0,0.05)' },
+                            pointLabels: { font: { size: 12 } },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function renderProject(container, project) {
+            let vizHtml = '';
+            
+            if (project.vizType === 'chaos-slider') {
+                vizHtml = `
+                    <div class="bg-stone-100 p-6 rounded-xl border border-stone-200 text-center h-full flex flex-col justify-center items-center">
+                        <h4 class="text-sm font-bold text-stone-400 uppercase mb-4">Conceito: Caos vs Legibilidade</h4>
+                        <div id="demo-text" class="text-4xl sm:text-6xl font-bold mb-8 transition-all duration-300 glitch-text">DESIGN 1990</div>
+                        <input type="range" min="0" max="100" value="0" class="w-full max-w-xs accent-stone-900" id="chaosRange" oninput="updateChaos(this.value)">
+                        <label class="text-xs text-stone-500 mt-2 block">Arraste para aumentar a "Entropia Visual"</label>
+                    </div>
+                `;
+            } else if (project.vizType === 'brand-chart') {
+                vizHtml = `
+                    <div class="bg-white p-4 rounded-xl border border-stone-200 h-full flex flex-col">
+                        <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Arquétipo da Marca</h4>
+                        <div class="chart-container flex-grow relative">
+                            <canvas id="brandChart"></canvas>
+                        </div>
+                    </div>
+                `;
+            } else if (project.vizType === 'thirds-canvas') {
+                vizHtml = `
+                    <div class="bg-stone-800 p-4 rounded-xl border border-stone-700 h-full flex flex-col">
+                        <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Simulador: Regra dos Terços</h4>
+                        <div class="flex-grow relative bg-stone-900 rounded-lg overflow-hidden cursor-crosshair chart-container" id="canvas-wrapper">
+                            <canvas id="thirdsCanvas"></canvas>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-2 text-center">Clique na área para posicionar o ponto focal.</p>
+                    </div>
+                `;
+            } else if (project.vizType === 'impact-chart') {
+                vizHtml = `
+                     <div class="bg-white p-4 rounded-xl border border-stone-200 h-full flex flex-col">
+                        <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Hierarquia da Informação</h4>
+                        <div class="chart-container flex-grow relative">
+                            <canvas id="impactChart"></canvas>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="mb-6">
+                    <button onclick="navigateTo('home')" class="text-stone-500 hover:text-stone-900 text-sm mb-4 flex items-center gap-1">
+                        &larr; Voltar para Projetos
+                    </button>
+                    <div class="${project.theme} pl-6">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-stone-900">${project.title}</h2>
+                        <h3 class="text-xl text-stone-500 font-light mt-1">${project.subtitle}</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                    <!-- Text Content -->
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                            <!-- Slot para a Imagem Principal do Projeto -->
+                            <div class="mb-6 rounded-lg overflow-hidden border border-stone-200">
+                                <img src="${project.imageURL}" 
+                                     alt="Arte final do projeto ${project.title}" 
+                                     class="w-full h-auto object-cover"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/800x450/f5f5f4/666666?text=Imagem+Nao+Encontrada';"
+                                >
+                            </div>
+                            <!-- Fim Slot Imagem -->
+
+                            <div class="grid grid-cols-2 gap-4 mb-6 border-b border-stone-100 pb-4">
+                                <div>
+                                    <span class="block text-xs text-stone-400 uppercase tracking-wider">Categoria</span>
+                                    <span class="font-medium text-stone-800">${project.category}</span>
+                                </div>
+                                <div>
+                                    <span class="block text-xs text-stone-400 uppercase tracking-wider">Ferramentas</span>
+                                    <span class="font-medium text-stone-800">${project.tools}</span>
+                                </div>
+                            </div>
+                            
+                            <h4 class="text-lg font-bold text-stone-900 mb-2">Desafio & Contexto</h4>
+                            <p class="text-stone-600 mb-6 text-sm leading-relaxed">${project.desc}</p>
+                            
+                            <h4 class="text-lg font-bold text-stone-900 mb-2">Processo & Justificativa</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">${project.fullText}</p>
+                        </div>
+                        
+                        <div class="bg-stone-50 p-4 rounded-lg border border-stone-200 text-sm text-stone-500 italic">
+                            "A boa justificativa conecta as escolhas estéticas aos objetivos do briefing."
+                        </div>
+                    </div>
+
+                    <!-- Interactive Visualization Area -->
+                    <div class="flex flex-col h-full min-h-[400px]">
+                        <h4 class="text-lg font-bold text-stone-900 mb-4">Análise Interativa do Conceito</h4>
+                        ${vizHtml}
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                if (project.vizType === 'chaos-slider') initChaosSlider();
+                if (project.vizType === 'brand-chart') initBrandChart();
+                if (project.vizType === 'thirds-canvas') initThirdsCanvas();
+                if (project.vizType === 'impact-chart') initImpactChart();
+            }, 100);
+        }
+
+                function initChaosSlider() {
+            const range = document.getElementById('chaosRange');
+            range.oninput = function() {
+                updateChaos(this.value);
+            }
+        }
+
+        function updateChaos(val) {
+            const el = document.getElementById('demo-text');
+            const blur = val / 20;
+            const letterSpace = val / 10;
+            const skew = val / 5;
+            
+            el.style.filter = `blur(${blur}px)`;
+            el.style.letterSpacing = `${letterSpace}px`;
+            el.style.transform = `skew(${skew}deg)`;
+            
+            if (val > 50) {
+                el.classList.add('glitch-active');
+            } else {
+                el.classList.remove('glitch-active');
+            }
+        }
+
+        function initBrandChart() {
+            const ctx = document.getElementById('brandChart').getContext('2d');
+            currentState.activeChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Sofisticação', 'Mistério', 'Minimalismo', 'Artesanal'],
+                    datasets: [{
+                        data: [30, 25, 25, 20],
+                        backgroundColor: [
+                            '#1c1917', 
+                            '#44403c', 
+                            '#a8a29e', 
+                            '#78350f'  
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: 'Distribuição dos Atributos Visuais' }
+                    }
+                }
+            });
+        }
+
+        function initImpactChart() {
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            currentState.activeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['IFMaker (Marca)', 'Inovação', 'Cultura DIY', 'Texto Secundário'],
+                    datasets: [{
+                        label: 'Peso Visual (Hierarquia)',
+                        data: [95, 80, 70, 40],
+                        backgroundColor: [
+                            'rgba(22, 163, 74, 0.8)', 
+                            'rgba(234, 88, 12, 0.8)', 
+                            'rgba(68, 64, 60, 0.6)', 
+                            'rgba(168, 162, 158, 0.4)' 
+                        ]
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, title: {display: true, text: 'Impacto Visual (%)'} }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function initThirdsCanvas() {
+            const canvas = document.getElementById('thirdsCanvas');
+            const wrapper = document.getElementById('canvas-wrapper');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = wrapper.clientWidth;
+            canvas.height = wrapper.clientHeight;
+
+            let focalPoint = { x: canvas.width * 0.66, y: canvas.height * 0.33 };
+
+            function draw() {
+                ctx.fillStyle = '#1c1917'; 
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.beginPath();
+                ctx.arc(focalPoint.x, focalPoint.y, 40, 0, Math.PI * 2);
+                ctx.fillStyle = '#3b82f6'; 
+                ctx.fill();
+                ctx.fillStyle = 'white';
+                ctx.font = '12px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText("Objeto", focalPoint.x, focalPoint.y + 4);
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 1;
+                
+                ctx.beginPath();
+                ctx.moveTo(canvas.width / 3, 0);
+                ctx.lineTo(canvas.width / 3, canvas.height);
+                ctx.moveTo((canvas.width / 3) * 2, 0);
+                ctx.lineTo((canvas.width / 3) * 2, canvas.height);
+                
+                ctx.moveTo(0, canvas.height / 3);
+                ctx.lineTo(canvas.width, canvas.height / 3);
+                ctx.moveTo(0, (canvas.height / 3) * 2);
+                ctx.lineTo(canvas.width, (canvas.height / 3) * 2);
+                ctx.stroke();
+
+                const spots = [
+                    {x: canvas.width/3, y: canvas.height/3},
+                    {x: 2*canvas.width/3, y: canvas.height/3},
+                    {x: canvas.width/3, y: 2*canvas.height/3},
+                    {x: 2*canvas.width/3, y: 2*canvas.height/3}
+                ];
+
+                spots.forEach(s => {
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, 5, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(239, 68, 68, 0.8)'; 
+                    ctx.fill();
+                });
+            }
+
+            draw();
+
+            canvas.addEventListener('mousedown', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                focalPoint = {x, y};
+                draw();
+            });
+            
+            window.addEventListener('resize', () => {
+                canvas.width = wrapper.clientWidth;
+                canvas.height = wrapper.clientHeight;
+                focalPoint = { x: canvas.width * 0.66, y: canvas.height * 0.33 };
+            });
+        }
+
+        function getIconForProject(id) {
+            const icons = {
+                'p1': '👾', 
+                'p2': '☕', 
+                'p3': '📐',
+                'p4': '🛠️'  
+            };
+            return icons[id] || '📁';
+        }
+
+        function scrollToContact() {
+            navigateTo('home');
+            setTimeout(() => {
+                document.getElementById('contact-section').scrollIntoView({behavior: 'smooth'});
+            }, 100);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        let currentState = {
+            view: 'home', 
+            activeChart: null
+        };
+
+        init();
+
+    </script>
+</body>
+</html>
