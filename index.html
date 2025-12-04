@@ -113,13 +113,21 @@
                     title: "Branding: Cafés Especiais",
                     subtitle: "Identidade Visual Atrum Studio (AD2)",
                     category: "Branding & Moodboard",
-                    tools: "Canva, Pinterest",
-                    desc: "Criação de identidade para marca de luxo, incluindo definição de negócio, público-alvo e painel semântico.",
-                    fullText: `A marca, <strong>Atrum Studio</strong>, foi posicionada para um <strong>público de alto padrão</strong>. O Painel Semântico utiliza tons escuros e neutros (pedra/concreto e preto fosco) combinados com o marrom do grão. Essa combinação reforça o perfil: <strong>Minimalista, Sofisticado e Misterioso</strong>.`,
+                    tools: "Canva, Figma",
+                    desc: "Criação de identidade para marca de luxo, incluindo definição de negócio, público-alvo e painel semântico. Apresentação completa em 4 etapas.",
+                    fullText: `A marca, <strong>Atrum Studio</strong>, foi posicionada para um <strong>público de alto padrão</strong>. Os slides detalham a evolução do conceito, desde a missão e o perfil de público até o Painel Semântico final que utiliza tons escuros e neutros (preto fosco, concreto) combinados com o marrom do grão.`,
                     theme: "border-l-4 border-stone-800",
+
+                    slides: [
+                    "imgs/painel_semantico.png", // Slide 1: Capa (Assumindo que este é o primeiro)
+                    "imgs/painel_semantico2.png", // Slide 2: Negócio
+                    "imgs/painel_semantico3.png", // Slide 3: Público-Alvo
+                    "imgs/painel_semantico4.png"  // Slide 4: Painel Semântico Final
+                ],
                     imageURL: "imgs/painel_semantico.png", 
-                    vizType: "brand-chart" 
-                },
+                    vizType: "brand-chart"
+                    },    
+
                 {
                     id: "p3",
                     title: "Pôster: Regra dos Terços",
@@ -298,112 +306,144 @@
             });
         }
 
-        function renderProject(container, project) {
-            let vizHtml = '';
-            
-            if (project.vizType === 'chaos-slider') {
-                vizHtml = `
-                    <div class="bg-stone-100 p-6 rounded-xl border border-stone-200 text-center h-full flex flex-col justify-center items-center">
-                        <h4 class="text-sm font-bold text-stone-400 uppercase mb-4">Conceito: Caos vs Legibilidade</h4>
-                        <div id="demo-text" class="text-4xl sm:text-6xl font-bold mb-8 transition-all duration-300 glitch-text">DESIGN 1990</div>
-                        <input type="range" min="0" max="100" value="0" class="w-full max-w-xs accent-stone-900" id="chaosRange" oninput="updateChaos(this.value)">
-                        <label class="text-xs text-stone-500 mt-2 block">Arraste para aumentar a "Entropia Visual"</label>
-                    </div>
-                `;
-            } else if (project.vizType === 'brand-chart') {
-                vizHtml = `
-                    <div class="bg-white p-4 rounded-xl border border-stone-200 h-full flex flex-col">
-                        <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Arquétipo da Marca</h4>
-                        <div class="chart-container flex-grow relative">
-                            <canvas id="brandChart"></canvas>
-                        </div>
-                    </div>
-                `;
-            } else if (project.vizType === 'thirds-canvas') {
-                vizHtml = `
-                    <div class="bg-stone-800 p-4 rounded-xl border border-stone-700 h-full flex flex-col">
-                        <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Simulador: Regra dos Terços</h4>
-                        <div class="flex-grow relative bg-stone-900 rounded-lg overflow-hidden cursor-crosshair chart-container" id="canvas-wrapper">
-                            <canvas id="thirdsCanvas"></canvas>
-                        </div>
-                        <p class="text-xs text-stone-400 mt-2 text-center">Clique na área para posicionar o ponto focal.</p>
-                    </div>
-                `;
-            } else if (project.vizType === 'impact-chart') {
-                vizHtml = `
-                     <div class="bg-white p-4 rounded-xl border border-stone-200 h-full flex flex-col">
-                        <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Hierarquia da Informação</h4>
-                        <div class="chart-container flex-grow relative">
-                            <canvas id="impactChart"></canvas>
-                        </div>
-                    </div>
-                `;
+ function renderProject(container, project) {
+    let vizHtml = '';
+    
+    if (project.vizType === 'chaos-slider') {
+        vizHtml = `
+            <div class="bg-stone-100 p-6 rounded-xl border border-stone-200 text-center h-full flex flex-col justify-center items-center">
+                <h4 class="text-sm font-bold text-stone-400 uppercase mb-4">Conceito: Caos vs Legibilidade</h4>
+                <div id="demo-text" class="text-4xl sm:text-6xl font-bold mb-8 transition-all duration-300 glitch-text">DESIGN 1990</div>
+                <input type="range" min="0" max="100" value="0" class="w-full max-w-xs accent-stone-900" id="chaosRange" oninput="updateChaos(this.value)">
+                <label class="text-xs text-stone-500 mt-2 block">Arraste para aumentar a "Entropia Visual"</label>
+            </div>
+        `;
+    } else if (project.vizType === 'brand-chart') {
+        vizHtml = `
+            <div class="bg-white p-4 rounded-xl border border-stone-200 h-full flex flex-col">
+                <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Arquétipo da Marca</h4>
+                <div class="chart-container flex-grow relative">
+                    <canvas id="brandChart"></canvas>
+                </div>
+            </div>
+        `;
+    } else if (project.vizType === 'thirds-canvas') {
+        vizHtml = `
+            <div class="bg-stone-800 p-4 rounded-xl border border-stone-700 h-full flex flex-col">
+                <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Simulador: Regra dos Terços</h4>
+                <div class="flex-grow relative bg-stone-900 rounded-lg overflow-hidden cursor-crosshair chart-container" id="canvas-wrapper">
+                    <canvas id="thirdsCanvas"></canvas>
+                </div>
+                <p class="text-xs text-stone-400 mt-2 text-center">Clique na área para posicionar o ponto focal.</p>
+            </div>
+        `;
+    } else if (project.vizType === 'impact-chart') {
+        vizHtml = `
+             <div class="bg-white p-4 rounded-xl border border-stone-200 h-full flex flex-col">
+                <h4 class="text-sm font-bold text-stone-400 uppercase mb-2 text-center">Hierarquia da Informação</h4>
+                <div class="chart-container flex-grow relative">
+                    <canvas id="impactChart"></canvas>
+                </div>
+            </div>
+        `;
+    }
+
+    let imagesContent = '';
+    
+    if (project.slides && project.slides.length > 0) {
+        imagesContent = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">`;
+        project.slides.forEach((imgSrc, index) => {
+            let slideTitle;
+            switch(index) {
+                case 0: slideTitle = 'Capa'; break;
+                case 1: slideTitle = 'Negócio'; break;
+                case 2: slideTitle = 'Público-Alvo'; break;
+                case 3: slideTitle = 'Painel Semântico'; break;
+                default: slideTitle = `Slide ${index + 1}`;
             }
 
-            container.innerHTML = `
-                <div class="mb-6">
-                    <button onclick="navigateTo('home')" class="text-stone-500 hover:text-stone-900 text-sm mb-4 flex items-center gap-1">
-                        &larr; Voltar para Projetos
-                    </button>
-                    <div class="${project.theme} pl-6">
-                        <h2 class="text-3xl sm:text-4xl font-bold text-stone-900">${project.title}</h2>
-                        <h3 class="text-xl text-stone-500 font-light mt-1">${project.subtitle}</h3>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-                    <!-- Text Content -->
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
-                            <!-- Slot para a Imagem Principal do Projeto -->
-                            <div class="mb-6 rounded-lg overflow-hidden border border-stone-200">
-                                <img src="${project.imageURL}" 
-                                     alt="Arte final do projeto ${project.title}" 
-                                     class="w-full h-auto object-cover"
-                                     onerror="this.onerror=null; this.src='https://placehold.co/800x450/f5f5f4/666666?text=Imagem+Nao+Encontrada';"
-                                >
-                            </div>
-                            <!-- Fim Slot Imagem -->
-
-                            <div class="grid grid-cols-2 gap-4 mb-6 border-b border-stone-100 pb-4">
-                                <div>
-                                    <span class="block text-xs text-stone-400 uppercase tracking-wider">Categoria</span>
-                                    <span class="font-medium text-stone-800">${project.category}</span>
-                                </div>
-                                <div>
-                                    <span class="block text-xs text-stone-400 uppercase tracking-wider">Ferramentas</span>
-                                    <span class="font-medium text-stone-800">${project.tools}</span>
-                                </div>
-                            </div>
-                            
-                            <h4 class="text-lg font-bold text-stone-900 mb-2">Desafio & Contexto</h4>
-                            <p class="text-stone-600 mb-6 text-sm leading-relaxed">${project.desc}</p>
-                            
-                            <h4 class="text-lg font-bold text-stone-900 mb-2">Processo & Justificativa</h4>
-                            <p class="text-stone-600 text-sm leading-relaxed">${project.fullText}</p>
-                        </div>
-                        
-                        <div class="bg-stone-50 p-4 rounded-lg border border-stone-200 text-sm text-stone-500 italic">
-                            "A boa justificativa conecta as escolhas estéticas aos objetivos do briefing."
-                        </div>
-                    </div>
-
-                    <!-- Interactive Visualization Area -->
-                    <div class="flex flex-col h-full min-h-[400px]">
-                        <h4 class="text-lg font-bold text-stone-900 mb-4">Análise Interativa do Conceito</h4>
-                        ${vizHtml}
+            imagesContent += `
+                <div class="rounded-lg overflow-hidden border border-stone-200 group relative shadow-md">
+                    <img src="${imgSrc}" alt="${slideTitle} do projeto ${project.title}" class="w-full h-auto object-cover"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x300/f5f5f4/666666?text=${slideTitle}+Nao+Encontrado';"
+                    >
+                    <div class="absolute bottom-0 left-0 bg-stone-900 bg-opacity-70 text-white text-xs px-2 py-1 rounded-tr-lg">
+                        ${slideTitle}
                     </div>
                 </div>
             `;
+        });
+        imagesContent += `</div>`;
+    } else {
+        imagesContent = `
+            <div class="mb-6 rounded-lg overflow-hidden border border-stone-200 shadow-md">
+                <img src="${project.imageURL}" 
+                     alt="Arte final do projeto ${project.title}" 
+                     class="w-full h-auto object-cover"
+                     onerror="this.onerror=null; this.src='https://placehold.co/800x450/f5f5f4/666666?text=Imagem+Nao+Encontrada';"
+                >
+            </div>
+        `;
+    }
 
-            setTimeout(() => {
-                if (project.vizType === 'chaos-slider') initChaosSlider();
-                if (project.vizType === 'brand-chart') initBrandChart();
-                if (project.vizType === 'thirds-canvas') initThirdsCanvas();
-                if (project.vizType === 'impact-chart') initImpactChart();
-            }, 100);
-        }
+    container.innerHTML = `
+        <div class="mb-6">
+            <button onclick="navigateTo('home')" class="text-stone-500 hover:text-stone-900 text-sm mb-4 flex items-center gap-1 transition duration-150">
+                &larr; Voltar para Projetos
+            </button>
+            <div class="${project.theme} pl-6 border-l-4">
+                <h2 class="text-3xl sm:text-4xl font-bold text-stone-900">${project.title}</h2>
+                <h3 class="text-xl text-stone-500 font-light mt-1">${project.subtitle}</h3>
+            </div>
+        </div>
 
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            <!-- Text Content -->
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-stone-100">
+                    
+                    <!-- ÁREA DE SLIDES/IMAGEM -->
+                    ${imagesContent}
+                    <!-- FIM DA ÁREA DE IMAGEM -->
+
+                    <div class="grid grid-cols-2 gap-4 mb-6 border-b border-stone-100 pb-4">
+                        <div>
+                            <span class="block text-xs text-stone-400 uppercase tracking-wider">Categoria</span>
+                            <span class="font-medium text-stone-800">${project.category}</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-stone-400 uppercase tracking-wider">Ferramentas</span>
+                            <span class="font-medium text-stone-800">${project.tools}</span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-lg font-bold text-stone-900 mb-2">Desafio & Contexto</h4>
+                    <p class="text-stone-600 mb-6 text-sm leading-relaxed">${project.desc}</p>
+                    
+                    <h4 class="text-lg font-bold text-stone-900 mb-2">Processo & Justificativa</h4>
+                    <p class="text-stone-600 text-sm leading-relaxed">${project.fullText}</p>
+                </div>
+                
+                <div class="bg-stone-50 p-4 rounded-lg border border-stone-200 text-sm text-stone-500 italic">
+                    "A boa justificativa conecta as escolhas estéticas aos objetivos do briefing."
+                </div>
+            </div>
+
+            <!-- Interactive Visualization Area -->
+            <div class="flex flex-col h-full min-h-[400px]">
+                <h4 class="text-lg font-bold text-stone-900 mb-4">Análise Interativa do Conceito</h4>
+                ${vizHtml}
+            </div>
+        </div>
+    `;
+
+    setTimeout(() => {
+        if (project.vizType === 'chaos-slider') initChaosSlider();
+        if (project.vizType === 'brand-chart') initBrandChart();
+        if (project.vizType === 'thirds-canvas') initThirdsCanvas();
+        if (project.vizType === 'impact-chart') initImpactChart();
+    }, 100);
+}
                 function initChaosSlider() {
             const range = document.getElementById('chaosRange');
             range.oninput = function() {
